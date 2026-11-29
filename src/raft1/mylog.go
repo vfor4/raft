@@ -8,8 +8,8 @@ import (
 var logLevel = new(slog.LevelVar)
 
 func initLogger() {
-	os.MkdirAll("/tmp/raft-logs", 0o755)
-	f, err := os.OpenFile("/tmp/raft-logs/raft.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	os.MkdirAll("/home/vu/Downloads/jobs/raft-logs", 0o777)
+	f, err := os.OpenFile("/home/vu/Downloads/jobs/raft-logs/raft.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		return
 	}
