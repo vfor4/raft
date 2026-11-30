@@ -534,8 +534,6 @@ func TestBackup3B(t *testing.T) {
 	tester.AnnotateTest("TestBackup3B", servers)
 	ts.Begin("Test (3B): leader backs up quickly over incorrect follower logs")
 
-	// rand50 := rand.Int() % 50
-
 	ts.one(1999, servers, true)
 	const loops = 50
 
@@ -548,8 +546,8 @@ func TestBackup3B(t *testing.T) {
 
 	// submit lots of commands that won't commit
 	start := tester.GetAnnotateTimestamp()
-	for i := 0; i < loops; i++ {
-		ts.srvs[leader1].rfsrv.Start(i)
+	for range loops {
+		ts.srvs[leader1].rfsrv.Start(rand.Int())
 	}
 	text := fmt.Sprintf("submitted 50 commands to %v", leader1)
 	tester.AnnotateInfoInterval(start, text, text)
@@ -566,8 +564,8 @@ func TestBackup3B(t *testing.T) {
 	tester.AnnotateConnection(ts.g.GetConnected())
 
 	// lots of successful commands to new group.
-	for i := 50; i < 100; i++ {
-		ts.one(i, 3, true)
+	for range loops {
+		ts.one(rand.Int(), 3, true)
 	}
 
 	// now another partitioned leader and one follower
@@ -581,8 +579,8 @@ func TestBackup3B(t *testing.T) {
 
 	// lots more commands that won't commit
 	start = tester.GetAnnotateTimestamp()
-	for i := 100; i < 150; i++ {
-		ts.srvs[leader2].rfsrv.Start(i)
+	for range loops {
+		ts.srvs[leader2].rfsrv.Start(rand.Int())
 	}
 	text = fmt.Sprintf("submitted 50 commands to %v", leader2)
 	tester.AnnotateInfoInterval(start, text, text)
@@ -599,8 +597,8 @@ func TestBackup3B(t *testing.T) {
 	tester.AnnotateConnection(ts.g.GetConnected())
 
 	// lots of successful commands to new group.
-	for i := 150; i < 200; i++ {
-		ts.one(i, 3, true)
+	for range loops {
+		ts.one(rand.Int(), 3, true)
 	}
 
 	// now everyone
@@ -972,7 +970,7 @@ func TestUnreliableAgree3C(t *testing.T) {
 }
 
 func TestFigure8Unreliable3C(t *testing.T) {
-	servers := 3
+	servers := 5
 	ts := makeTest(t, servers, false, false)
 	defer ts.cleanup()
 
@@ -982,7 +980,7 @@ func TestFigure8Unreliable3C(t *testing.T) {
 	ts.one(rand.Int()%10000, 1, true)
 
 	nup := servers
-	for iters := 0; iters < 20; iters++ {
+	for iters := 0; iters < 1000; iters++ {
 		if iters == 200 {
 			ts.SetLongReordering(true)
 		}
@@ -1213,7 +1211,7 @@ func snapcommon(t *testing.T, name string, disconnect bool, reliable bool, crash
 	tester.AnnotateTest(name, servers)
 	ts.Begin(name)
 
-	ts.one(rand.Int(), servers, true)
+	ts.one(1999, servers, true)
 	leader1 := ts.checkOneLeader()
 
 	for i := 0; i < iters; i++ {
